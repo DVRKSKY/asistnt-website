@@ -64,10 +64,15 @@ const isDesktop = ref(false)
 
 let rafId = 0
 let offset = 0
+let loopWidth = 0
 const SPEED = 0.55
 
 const syncDesktop = () => {
   isDesktop.value = window.matchMedia('(min-width: 640px)').matches
+}
+
+const measureLoop = () => {
+  loopWidth = loopRef.value?.offsetWidth ?? 0
 }
 
 const stopTicker = () => {
@@ -77,15 +82,8 @@ const stopTicker = () => {
 
 const tick = () => {
   const rail = railRef.value
-  const loop = loopRef.value
-  if (
-    rail &&
-    loop &&
-    isDesktop.value &&
-    !prefersReducedMotion.value
-  ) {
+  if (rail && isDesktop.value && !prefersReducedMotion.value) {
     offset += SPEED
-    const loopWidth = loop.offsetWidth
     if (loopWidth > 0 && offset >= loopWidth) {
       offset -= loopWidth
     }
@@ -96,6 +94,7 @@ const tick = () => {
 
 const syncTicker = () => {
   stopTicker()
+  measureLoop()
   if (isDesktop.value && !prefersReducedMotion.value) {
     rafId = requestAnimationFrame(tick)
   } else if (railRef.value) {
@@ -104,17 +103,22 @@ const syncTicker = () => {
   }
 }
 
+const onResize = () => {
+  syncDesktop()
+  measureLoop()
+}
+
 watch([isDesktop, prefersReducedMotion], syncTicker)
 
 onMounted(() => {
   syncDesktop()
-  window.addEventListener('resize', syncDesktop, { passive: true })
+  window.addEventListener('resize', onResize, { passive: true })
   syncTicker()
 })
 
 onBeforeUnmount(() => {
   stopTicker()
-  window.removeEventListener('resize', syncDesktop)
+  window.removeEventListener('resize', onResize)
 })
 </script>
 

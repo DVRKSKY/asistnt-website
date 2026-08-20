@@ -2,8 +2,9 @@
 import { nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useViewportResize } from '../../../composables/useViewportResize'
-import lampImage from '../../../assets/hero-lamp.png'
 import { createPullCordScene, type PullCordSceneApi } from '../lib/createPullCordScene'
+
+const LAMP_SRC = '/hero-lamp.webp'
 
 defineOptions({ inheritAttrs: false })
 
@@ -23,6 +24,7 @@ const isLit = ref(props.initialLit ?? false)
 
 let sceneApi: PullCordSceneApi | null = null
 let resizeObserver: ResizeObserver | null = null
+let resizeRaf = 0
 
 const LIGHT_OFFSET_FROM_BOTTOM_PX = 4
 
@@ -34,19 +36,22 @@ const syncSceneToDom = async (forceSnap = false) => {
   await nextTick()
 
   const { clientWidth, clientHeight } = root
-  sceneApi.setSize(clientWidth, clientHeight)
-
+  let originX: number | null = null
+  let originY: number | null = null
   if (lamp) {
     const rect = lamp.getBoundingClientRect()
     if (rect.width > 0 && rect.height > 0) {
-      const originX = rect.left + rect.width / 2
-      const originY = rect.bottom - LIGHT_OFFSET_FROM_BOTTOM_PX
-      sceneApi.setLightOriginFromScreen(originX, originY)
+      originX = rect.left + rect.width / 2
+      originY = rect.bottom - LIGHT_OFFSET_FROM_BOTTOM_PX
     }
   }
 
-  // Only hard-snap the rope on mount / lamp load / breakpoint change.
-  // Continuous resize snaps were cancelling the pull interaction.
+  sceneApi.setSize(clientWidth, clientHeight)
+
+  if (originX != null && originY != null) {
+    sceneApi.setLightOriginFromScreen(originX, originY)
+  }
+
   if (forceSnap) {
     sceneApi.resyncLayout({ snapRope: !isLit.value })
   }
@@ -85,7 +90,11 @@ onMounted(async () => {
   await syncSceneToDom(true)
 
   resizeObserver = new ResizeObserver(() => {
-    void syncSceneToDom(false)
+    if (resizeRaf) return
+    resizeRaf = requestAnimationFrame(() => {
+      resizeRaf = 0
+      void syncSceneToDom(false)
+    })
   })
   resizeObserver.observe(root)
 
@@ -94,6 +103,7 @@ onMounted(async () => {
 
 onBeforeUnmount(() => {
   lampRef.value?.removeEventListener('load', onLampLoad)
+  if (resizeRaf) cancelAnimationFrame(resizeRaf)
   resizeObserver?.disconnect()
   sceneApi?.dispose()
   sceneApi = null
@@ -123,11 +133,12 @@ defineExpose({
 
     <img
       ref="lampRef"
-      :src="lampImage"
+      :src="LAMP_SRC"
       alt=""
       class="pointer-events-none absolute top-[-0.2rem] left-1/2 z-30 h-auto w-[min(25vw,6.9rem)] -translate-x-1/2 select-none sm:top-[-0.35rem] sm:w-[6.3rem]"
       width="110"
       height="160"
+      fetchpriority="high"
       decoding="async"
       draggable="false"
     />

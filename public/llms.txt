@@ -1,0 +1,21 @@
+# Asistnt
+
+> Asistnt ayuda a consultar información sobre el estado de un expediente judicial en Perú de forma más clara, recibiendo respuestas por WhatsApp. No es un servicio oficial del Poder Judicial ni reemplaza al CEJ.
+
+Landing de campaña en legal.insomnio.pe. El producto principal es la consulta por WhatsApp; este sitio explica el servicio, muestra un recorrido del producto y enlaza a términos legales.
+
+## Pages
+
+- [Inicio](https://legal.insomnio.pe/): Página principal de la campaña Asistnt (hero, recorrido del expediente, beneficios, testimonios y CTA a WhatsApp).
+- [Términos y privacidad](https://legal.insomnio.pe/terminos): Condiciones de uso, privacidad, costos y contacto.
+- [Privacidad](https://legal.insomnio.pe/terminos#privacidad): Sección de política de privacidad dentro de términos.
+
+## Contact
+
+- [Consultar por WhatsApp](https://wa.me/51923177051): Canal principal para iniciar una consulta sobre un expediente judicial.
+
+## Optional
+
+- [Sitemap](https://legal.insomnio.pe/sitemap.xml): Índice de URLs del sitio.
+- [robots.txt](https://legal.insomnio.pe/robots.txt): Indicaciones de rastreo para bots.
+- [Imagen Open Graph](https://legal.insomnio.pe/og-image.webp): Imagen social del sitio.

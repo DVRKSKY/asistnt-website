@@ -148,12 +148,13 @@ const ctaStyle = computed(() => {
 const capturePaper = async () => {
   const paper = paperRef.value
   if (!paper || capturing.value || captureCanvas.value) return
-  if (paper.getBoundingClientRect().width < 8) return
+
+  const rect = paper.getBoundingClientRect()
+  if (rect.width < 8) return
 
   capturing.value = true
   try {
     await nextTick()
-    const rect = paper.getBoundingClientRect()
     paperAspect.value = rect.width / Math.max(rect.height, 1)
 
     const canvas = await toCanvas(paper, {
@@ -172,6 +173,26 @@ const capturePaper = async () => {
   }
 }
 
+let trackStart = 0
+let trackSpan = 0
+
+const measureTrack = () => {
+  const track = trackRef.value
+  if (!track) {
+    trackStart = 0
+    trackSpan = 0
+    return
+  }
+  const height = track.offsetHeight
+  if (height <= 0) {
+    trackStart = 0
+    trackSpan = 0
+    return
+  }
+  trackStart = track.offsetTop
+  trackSpan = height - window.innerHeight
+}
+
 const updateProgress = () => {
   if (!props.enabled) {
     progress.value = 0
@@ -179,31 +200,32 @@ const updateProgress = () => {
     return
   }
 
-  const track = trackRef.value
-  if (!track || track.offsetHeight <= 0) return
-
-  const start = track.offsetTop
-  const end = start + track.offsetHeight - window.innerHeight
-  if (end <= start) {
+  if (trackSpan <= 0) {
     progress.value = 0
     emit('progress', 0)
     return
   }
 
-  const next = Math.min(1, Math.max(0, (window.scrollY - start) / (end - start)))
+  const next = Math.min(1, Math.max(0, (window.scrollY - trackStart) / trackSpan))
   progress.value = next
   emit('progress', next)
 }
 
+const onResize = () => {
+  measureTrack()
+  updateProgress()
+}
+
 onMounted(() => {
+  measureTrack()
   updateProgress()
   window.addEventListener('scroll', updateProgress, { passive: true })
-  window.addEventListener('resize', updateProgress, { passive: true })
+  window.addEventListener('resize', onResize, { passive: true })
 })
 
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', updateProgress)
-  window.removeEventListener('resize', updateProgress)
+  window.removeEventListener('resize', onResize)
 })
 
 watch(
@@ -212,7 +234,10 @@ watch(
     if (!on) {
       captureCanvas.value = null
     }
-    requestAnimationFrame(updateProgress)
+    requestAnimationFrame(() => {
+      measureTrack()
+      updateProgress()
+    })
   },
 )
 

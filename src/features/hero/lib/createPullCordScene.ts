@@ -314,10 +314,22 @@ export function createPullCordScene({
     }
   }
 
-  const getPointerNdc = (clientX: number, clientY: number) => {
+  // Cache canvas box so pointer / light mapping does not force layout every call.
+  let canvasRect = { left: 0, top: 0, width: 1, height: 1 }
+  const refreshCanvasRect = () => {
     const rect = canvas.getBoundingClientRect()
-    pointerNdc.x = ((clientX - rect.left) / rect.width) * 2 - 1
-    pointerNdc.y = -((clientY - rect.top) / rect.height) * 2 + 1
+    canvasRect = {
+      left: rect.left,
+      top: rect.top,
+      width: Math.max(1, rect.width),
+      height: Math.max(1, rect.height),
+    }
+  }
+  refreshCanvasRect()
+
+  const getPointerNdc = (clientX: number, clientY: number) => {
+    pointerNdc.x = ((clientX - canvasRect.left) / canvasRect.width) * 2 - 1
+    pointerNdc.y = -((clientY - canvasRect.top) / canvasRect.height) * 2 + 1
   }
 
   const screenToWorld = (clientX: number, clientY: number, target: THREE.Vector3) => {
@@ -394,6 +406,9 @@ export function createPullCordScene({
     const nextWidth = Math.max(1, w)
     const nextHeight = Math.max(1, h)
     const isPortrait = nextHeight >= nextWidth
+
+    // Read layout before touching the canvas buffer (avoids forced reflow).
+    refreshCanvasRect()
 
     camera.aspect = nextWidth / nextHeight
     camera.fov = isPortrait ? 48 : 42
