@@ -2,6 +2,15 @@
 
 Landing de campaña para **Asistnt**: consulta de información de expediente judicial por WhatsApp.
 
+## URLs
+
+| Entorno | URL |
+| --- | --- |
+| Firebase Hosting (actual) | https://asistnt-21beb.web.app |
+| Dominio definitivo (SEO) | https://legal.insomnio.pe |
+
+El SEO (`SITE_ORIGIN`, `robots.txt`, `sitemap`, OG) ya apunta a `legal.insomnio.pe`. Todavía no está conectado al Hosting; mientras tanto el deploy vive en la URL de Firebase.
+
 ## Instalación
 
 ```bash
@@ -12,6 +21,7 @@ npm run dev
 ```bash
 npm run build   # producción
 npm run preview # preview del build
+npm run deploy  # build + Firebase Hosting
 ```
 
 ## Stack
