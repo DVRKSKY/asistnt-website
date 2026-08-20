@@ -1,0 +1,31 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="32" height="32" rx="16" fill="#141414"/>
+<g filter="url(#filter0_f_1660_54)">
+<path d="M15.9956 3.78906L24.5146 23.8821H7.47656L15.9956 3.78906Z" fill="url(#paint0_linear_1660_54)"/>
+</g>
+<g filter="url(#filter1_f_1660_54)">
+<ellipse cx="15.9956" cy="23.4977" rx="8.51903" ry="1.05827" fill="url(#paint1_radial_1660_54)"/>
+</g>
+<defs>
+<filter id="filter0_f_1660_54" x="7.31782" y="3.63032" width="17.3556" height="20.4112" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="0.0793699" result="effect1_foregroundBlur_1660_54"/>
+</filter>
+<filter id="filter1_f_1660_54" x="7.31782" y="22.2807" width="17.3556" height="2.43467" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="0.0793699" result="effect1_foregroundBlur_1660_54"/>
+</filter>
+<linearGradient id="paint0_linear_1660_54" x1="15.9956" y1="3.78906" x2="15.9956" y2="24.3844" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="0.197144" stop-color="#E5E5E5"/>
+<stop offset="0.596154" stop-color="#626262" stop-opacity="0.654199"/>
+<stop offset="1" stop-color="#141414" stop-opacity="0.45"/>
+</linearGradient>
+<radialGradient id="paint1_radial_1660_54" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(15.9956 23.4977) rotate(-0.0610162) scale(11.5306 1.43238)">
+<stop offset="0.548077" stop-color="#FDFDFD"/>
+<stop offset="0.767791" stop-color="#141414"/>
+</radialGradient>
+</defs>
+</svg>
