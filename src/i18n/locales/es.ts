@@ -213,4 +213,142 @@ export default {
     bodyP6:
       'Cualquier incidencia posterior podrá consultarse desde WhatsApp con el número de expediente y el nombre de una de las partes.',
   },
+  demo: {
+    meta: {
+      title: 'Demo | Consulta tu expediente por WhatsApp | Asistnt',
+      description:
+        'Consulta el estado de tu expediente judicial desde WhatsApp con Asistnt. Rápido, claro y sin portales complicados.',
+    },
+    hero: {
+      eyebrow: 'Asistnt · Consulta judicial',
+      title: 'Tu expediente.',
+      titleHighlight: 'Sin complicaciones.',
+      description:
+        'Consulta el estado de tu expediente judicial directamente desde WhatsApp, de forma rápida y sencilla.',
+      cta: 'Consultar mi expediente',
+      chat: {
+        brand: 'Asistnt',
+        role: 'Asistente judicial',
+        greeting: 'Hola 👋',
+        greetingQuestion: '¿Qué deseas consultar?',
+        userMessage: 'Estado de mi expediente',
+        botPrompt: 'Claro. Selecciona una opción:',
+        optionStatus: 'Estado del expediente',
+        optionDocuments: 'Documentos',
+        optionNotifications: 'Notificaciones',
+        optionHearing: 'Próxima audiencia',
+        inputPlaceholder: 'Escribe un mensaje...',
+        sendAria: 'Enviar mensaje',
+      },
+    },
+    howItWorks: {
+      eyebrow: 'CÓMO FUNCIONA',
+      title: 'Consulta tu expediente',
+      titleHighlight: 'en pocos pasos.',
+      lead:
+        'Solo necesitas tu número de expediente y los apellidos de las partes involucradas.',
+      steps: {
+        locate: {
+          title: 'Ubica tu expediente',
+          body: 'Encuentra el número de expediente de tu caso.',
+        },
+        parties: {
+          title: 'Ingresa las partes',
+          body: 'Introduce los apellidos de las partes involucradas.',
+        },
+        access: {
+          title: 'Accede a la información',
+          body: 'Asistnt consulta la información disponible de tu expediente.',
+        },
+        choose: {
+          title: 'Elige qué necesitas',
+          body: 'Consulta el estado, documentos, notificaciones o próximas actuaciones.',
+        },
+      },
+    },
+    chatDemo: {
+      headerSubtitle: 'Tu expediente, a la mano',
+      greeting: 'Hola 👋',
+      greetingQuestion: '¿Qué deseas consultar?',
+      ready: 'Tengo la información de tu expediente lista.',
+      inputHint: 'Selecciona una opción para continuar...',
+      options: {
+        documents: {
+          title: 'Descargar documentos',
+          description: 'Accede a las resoluciones y documentos disponibles.',
+          detailTitle: 'Tus documentos, a la mano',
+          detail:
+            'Consulta y descarga las resoluciones y documentos disponibles de tu expediente sin tener que navegar por sistemas complejos.',
+          items: {
+            resolutions: 'Resoluciones disponibles',
+            files: 'Documentos del expediente',
+            download: 'Descarga directa',
+          },
+        },
+        caseInfo: {
+          title: 'Información del caso',
+          description: 'Consulta el estado y los últimos movimientos.',
+          detailTitle: 'Conoce el estado de tu caso',
+          detail:
+            'Obtén una vista clara del estado actual de tu expediente y revisa los últimos movimientos registrados.',
+          items: {
+            status: 'Estado actual',
+            movements: 'Últimos movimientos',
+            dates: 'Fechas relevantes',
+          },
+        },
+        parties: {
+          title: 'Involucrados',
+          description: 'Revisa quiénes forman parte del expediente.',
+          detailTitle: 'Identifica a los involucrados',
+          detail:
+            'Consulta de manera sencilla las personas y partes que aparecen registradas dentro del expediente.',
+          items: {
+            parties: 'Partes del proceso',
+            roles: 'Demandante y demandado',
+            available: 'Información disponible',
+          },
+        },
+        notifications: {
+          title: 'Notificaciones',
+          description: 'Consulta las novedades de tu expediente.',
+          detailTitle: 'No te pierdas ninguna novedad',
+          detail:
+            'Revisa las notificaciones y actuaciones registradas para mantenerte informado sobre los cambios de tu expediente.',
+          items: {
+            new: 'Nuevas notificaciones',
+            acts: 'Actuaciones registradas',
+            dates: 'Fechas importantes',
+          },
+        },
+      },
+    },
+    benefits: {
+      eyebrow: '¿POR QUÉ ASISTNT?',
+      title: 'Información judicial',
+      titleHighlight: 'sin complicaciones.',
+      lead:
+        'Todo lo que necesitas para mantenerte informado sobre tu expediente, desde un solo lugar.',
+      items: {
+        alwaysOn: {
+          title: 'Disponible siempre',
+          body: 'Consulta la información de tu expediente cuando lo necesites, sin depender de horarios de atención.',
+          imageAlt: 'Persona consultando su teléfono de noche',
+        },
+        immediate: {
+          title: 'Información inmediata',
+          body: 'Obtén la información disponible de tu expediente directamente desde WhatsApp, sin procesos complicados.',
+          imageAlt: 'Consulta rápida desde el celular',
+        },
+        reliable: {
+          title: 'Información confiable',
+          body: 'La información se obtiene directamente de las fuentes oficiales del sistema judicial.',
+          imageAlt: 'Edificio de un tribunal con columnas',
+        },
+      },
+      ctaTitle: '¿Listo para consultar tu expediente?',
+      ctaLead: 'Empieza tu consulta de forma rápida y sencilla.',
+      ctaButton: 'Consultar mi expediente',
+    },
+  },
 } as const

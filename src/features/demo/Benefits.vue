@@ -1,156 +1,154 @@
-<script setup>
-  import gsap from 'gsap'
-  import { onMounted } from 'vue'
-  import { ScrollTrigger } from 'gsap/ScrollTrigger'
+<script setup lang="ts">
+import { ArrowRight, Clock, ShieldCheck, Zap } from '@lucide/vue'
+import gsap from 'gsap'
+import { onMounted } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import alwaysOnImage from './assets/benefit-always-on.jpg'
+import immediateImage from './assets/benefit-immediate.jpg'
+import reliableImage from './assets/benefit-reliable.jpg'
+import { WHATSAPP_URL } from '../../utils/whatsapp'
 
-  gsap.registerPlugin(ScrollTrigger)
+gsap.registerPlugin(ScrollTrigger)
 
-  onMounted(() => {
-    const timeline = gsap.timeline({
-      scrollTrigger: {
-        trigger: '.benefits',
-        start: 'top center',
-        toggleActions: 'play none none reverse',
-        markers: true,
-      },
+const { t } = useI18n()
+
+const items = [
+  {
+    number: '01',
+    key: 'alwaysOn',
+    icon: Clock,
+    image: alwaysOnImage,
+  },
+  {
+    number: '02',
+    key: 'immediate',
+    icon: Zap,
+    image: immediateImage,
+  },
+  {
+    number: '03',
+    key: 'reliable',
+    icon: ShieldCheck,
+    image: reliableImage,
+  },
+] as const
+
+onMounted(() => {
+  const timeline = gsap.timeline({
+    scrollTrigger: {
+      trigger: '.benefits',
+      start: 'top center',
+      toggleActions: 'play none none reverse',
+    },
+  })
+
+  timeline
+    .from('.benefits__header', {
+      y: 50,
+      opacity: 0,
+      duration: 0.8,
+      ease: 'power2.out',
     })
-
-    timeline
-      .from('.benefits__header', {
-        y: 50,
+    .from(
+      '.benefit',
+      {
+        y: 60,
+        opacity: 0,
+        scale: 0.95,
+        duration: 0.7,
+        ease: 'power2.out',
+        stagger: 0.15,
+      },
+      '-=0.3'
+    )
+    .from(
+      '.benefits__cta',
+      {
+        y: 40,
         opacity: 0,
         duration: 0.8,
         ease: 'power2.out',
-      })
-      .from(
-        '.benefit',
-        {
-          y: 60,
-          opacity: 0,
-          scale: 0.95,
-          duration: 0.7,
-          ease: 'power2.out',
-          stagger: 0.15,
-        },
-        '-=0.3'
-      )
-      .from(
-        '.benefits__cta',
-        {
-          y: 40,
-          opacity: 0,
-          duration: 0.8,
-          ease: 'power2.out',
-        },
-        '-=0.2'
-      )
-  })
+      },
+      '-=0.2'
+    )
+})
 </script>
+
 <template>
   <section class="benefits">
-
     <div class="benefits__header">
-
       <span class="benefits__eyebrow">
-        ¿POR QUÉ ASISTNT?
+        {{ t('demo.benefits.eyebrow') }}
       </span>
 
       <h2>
-        Información judicial
-        <span>sin complicaciones.</span>
+        {{ t('demo.benefits.title') }}
+        <span>{{ t('demo.benefits.titleHighlight') }}</span>
       </h2>
 
       <p>
-        Todo lo que necesitas para mantenerte informado sobre tu expediente,
-        desde un solo lugar.
+        {{ t('demo.benefits.lead') }}
       </p>
-
     </div>
 
     <div class="benefits__grid">
-
-      <article class="benefit">
-
-        <span class="benefit__number">
-          01
-        </span>
-
-        <div class="benefit__icon">
-          24/7
+      <article
+        v-for="item in items"
+        :key="item.key"
+        class="benefit"
+      >
+        <div class="benefit__media">
+          <img
+            :src="item.image"
+            :alt="t(`demo.benefits.items.${item.key}.imageAlt`)"
+            width="600"
+            height="400"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="benefit__number">
+            {{ item.number }}
+          </span>
         </div>
 
-        <h3>
-          Disponible siempre
-        </h3>
-
-        <p>
-          Consulta la información de tu expediente cuando lo necesites,
-          sin depender de horarios de atención.
-        </p>
-
-      </article>
-
-      <article class="benefit">
-
-        <span class="benefit__number">
-          02
-        </span>
-
         <div class="benefit__icon">
-          ⚡
+          <component
+            :is="item.icon"
+            :size="22"
+            :stroke-width="1.75"
+          />
         </div>
 
-        <h3>
-          Información inmediata
-        </h3>
+        <div class="benefit__body">
+          <h3>
+            {{ t(`demo.benefits.items.${item.key}.title`) }}
+          </h3>
 
-        <p>
-          Obtén la información disponible de tu expediente directamente
-          desde WhatsApp, sin procesos complicados.
-        </p>
-
-      </article>
-
-      <article class="benefit">
-
-        <span class="benefit__number">
-          03
-        </span>
-
-        <div class="benefit__icon">
-          ✓
+          <p>
+            {{ t(`demo.benefits.items.${item.key}.body`) }}
+          </p>
         </div>
-
-        <h3>
-          Información confiable
-        </h3>
-
-        <p>
-          La información se obtiene directamente de las fuentes oficiales
-          del sistema judicial.
-        </p>
-
       </article>
-
     </div>
 
     <div class="benefits__cta">
-
       <h3>
-        ¿Listo para consultar tu expediente?
+        {{ t('demo.benefits.ctaTitle') }}
       </h3>
 
       <p>
-        Empieza tu consulta de forma rápida y sencilla.
+        {{ t('demo.benefits.ctaLead') }}
       </p>
 
-      <button>
-        Consultar mi expediente
-        <span>→</span>
-      </button>
-
+      <a
+        :href="WHATSAPP_URL"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {{ t('demo.benefits.ctaButton') }}
+        <ArrowRight :size="18" :stroke-width="1.75" />
+      </a>
     </div>
-
   </section>
 </template>
-<style lang="scss" src="./styles/benefits.scss"></style>

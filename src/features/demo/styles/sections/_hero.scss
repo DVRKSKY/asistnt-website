@@ -1,5 +1,5 @@
-@use './variables' as *;
-@use './mixins' as *;
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
 
 .hero {
   min-height: 100vh;
@@ -40,10 +40,26 @@
   }
 
   &__cta {
-    padding: 0.9rem 1.4rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.95rem 1.55rem;
     border: 0;
     border-radius: 999px;
+    background: $color-primary;
+    color: $color-background;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
     cursor: pointer;
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+    }
   }
 
   &__visual {
@@ -142,12 +158,18 @@
     background: white;
     color: $color-placeholder;
     font-size: 0.85rem;
+  }
 
-    button {
-      border: 0;
-      background: transparent;
-      font-size: 1.2rem;
-    }
+  &__send {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: $color-primary;
+    color: $color-background;
+    cursor: pointer;
   }
 
   @include mobile {

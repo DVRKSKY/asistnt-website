@@ -1,9 +1,19 @@
-<script setup>
+<script setup lang="ts">
 import gsap from 'gsap'
 import { onMounted } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
+
+const { t } = useI18n()
+
+const steps = [
+  { number: '01', key: 'locate' },
+  { number: '02', key: 'parties' },
+  { number: '03', key: 'access' },
+  { number: '04', key: 'choose' },
+] as const
 
 onMounted(() => {
   gsap.from('.how-it-works__header', {
@@ -14,7 +24,6 @@ onMounted(() => {
     scrollTrigger: {
       trigger: '.how-it-works__header',
       start: 'top center',
-      markers: true,
     },
   })
 
@@ -26,11 +35,10 @@ onMounted(() => {
       start: 'top center',
       end: 'bottom center',
       scrub: true,
-      markers: true,
     },
   })
 
-  gsap.utils.toArray('.step').forEach((step) => {
+  gsap.utils.toArray<HTMLElement>('.step').forEach((step) => {
     gsap.fromTo(
       step,
       {
@@ -48,7 +56,6 @@ onMounted(() => {
           start: 'top center',
           end: 'center center',
           scrub: true,
-          markers: true,
         },
       }
     )
@@ -58,76 +65,38 @@ onMounted(() => {
 
 <template>
   <section class="how-it-works">
-
     <div class="how-it-works__header">
       <span class="how-it-works__eyebrow">
-        CÓMO FUNCIONA
+        {{ t('demo.howItWorks.eyebrow') }}
       </span>
 
       <h2>
-        Consulta tu expediente
-        <span>en pocos pasos.</span>
+        {{ t('demo.howItWorks.title') }}
+        <span>{{ t('demo.howItWorks.titleHighlight') }}</span>
       </h2>
 
       <p>
-        Solo necesitas tu número de expediente y los apellidos
-        de las partes involucradas.
+        {{ t('demo.howItWorks.lead') }}
       </p>
     </div>
 
     <div class="steps">
-
       <div class="steps__line">
         <div class="steps__progress"></div>
       </div>
 
-      <article class="step">
-        <span class="step__number">01</span>
+      <article
+        v-for="step in steps"
+        :key="step.key"
+        class="step"
+      >
+        <span class="step__number">{{ step.number }}</span>
 
         <div class="step__content">
-          <h3>Ubica tu expediente</h3>
-          <p>
-            Encuentra el número de expediente de tu caso.
-          </p>
+          <h3>{{ t(`demo.howItWorks.steps.${step.key}.title`) }}</h3>
+          <p>{{ t(`demo.howItWorks.steps.${step.key}.body`) }}</p>
         </div>
       </article>
-
-      <article class="step">
-        <span class="step__number">02</span>
-
-        <div class="step__content">
-          <h3>Ingresa las partes</h3>
-          <p>
-            Introduce los apellidos de las partes involucradas.
-          </p>
-        </div>
-      </article>
-
-      <article class="step">
-        <span class="step__number">03</span>
-
-        <div class="step__content">
-          <h3>Accede a la información</h3>
-          <p>
-            Asistnt consulta la información disponible de tu expediente.
-          </p>
-        </div>
-      </article>
-
-      <article class="step">
-        <span class="step__number">04</span>
-
-        <div class="step__content">
-          <h3>Elige qué necesitas</h3>
-          <p>
-            Consulta el estado, documentos, notificaciones o próximas
-            actuaciones.
-          </p>
-        </div>
-      </article>
-
     </div>
-
   </section>
 </template>
-<style lang="scss" src="./styles/how-it-works.scss"></style>

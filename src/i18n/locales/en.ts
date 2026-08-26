@@ -213,4 +213,141 @@ export default {
     bodyP6:
       'Any later update can be checked on WhatsApp with the case number and the name of one of the parties.',
   },
+  demo: {
+    meta: {
+      title: 'Demo | Check your case file on WhatsApp | Asistnt',
+      description:
+        'Check your judicial case status on WhatsApp with Asistnt. Fast, clear, and without complicated portals.',
+    },
+    hero: {
+      eyebrow: 'Asistnt · Court inquiry',
+      title: 'Your case file.',
+      titleHighlight: 'Without the hassle.',
+      description:
+        'Check the status of your judicial case file directly from WhatsApp, quickly and easily.',
+      cta: 'Check my case file',
+      chat: {
+        brand: 'Asistnt',
+        role: 'Judicial assistant',
+        greeting: 'Hi 👋',
+        greetingQuestion: 'What would you like to check?',
+        userMessage: 'Status of my case file',
+        botPrompt: 'Sure. Pick an option:',
+        optionStatus: 'Case status',
+        optionDocuments: 'Documents',
+        optionNotifications: 'Notices',
+        optionHearing: 'Next hearing',
+        inputPlaceholder: 'Type a message...',
+        sendAria: 'Send message',
+      },
+    },
+    howItWorks: {
+      eyebrow: 'HOW IT WORKS',
+      title: 'Check your case file',
+      titleHighlight: 'in a few steps.',
+      lead: 'You only need your case number and the last names of the parties involved.',
+      steps: {
+        locate: {
+          title: 'Find your case file',
+          body: 'Locate the case number for your matter.',
+        },
+        parties: {
+          title: 'Enter the parties',
+          body: 'Provide the last names of the parties involved.',
+        },
+        access: {
+          title: 'Access the information',
+          body: 'Asistnt looks up the information available for your case file.',
+        },
+        choose: {
+          title: 'Choose what you need',
+          body: 'Check the status, documents, notices, or upcoming filings.',
+        },
+      },
+    },
+    chatDemo: {
+      headerSubtitle: 'Your case file, at hand',
+      greeting: 'Hi 👋',
+      greetingQuestion: 'What would you like to check?',
+      ready: 'I have your case file information ready.',
+      inputHint: 'Select an option to continue...',
+      options: {
+        documents: {
+          title: 'Download documents',
+          description: 'Access available rulings and documents.',
+          detailTitle: 'Your documents, at hand',
+          detail:
+            'View and download the rulings and documents available for your case file without navigating complex systems.',
+          items: {
+            resolutions: 'Available rulings',
+            files: 'Case file documents',
+            download: 'Direct download',
+          },
+        },
+        caseInfo: {
+          title: 'Case information',
+          description: 'Check the status and latest updates.',
+          detailTitle: 'Know where your case stands',
+          detail:
+            'Get a clear view of the current status of your case file and review the latest recorded updates.',
+          items: {
+            status: 'Current status',
+            movements: 'Latest updates',
+            dates: 'Relevant dates',
+          },
+        },
+        parties: {
+          title: 'People involved',
+          description: 'See who is part of the case file.',
+          detailTitle: 'Identify the parties',
+          detail:
+            'Easily review the people and parties registered in the case file.',
+          items: {
+            parties: 'Parties to the case',
+            roles: 'Plaintiff and defendant',
+            available: 'Available information',
+          },
+        },
+        notifications: {
+          title: 'Notices',
+          description: 'Check updates on your case file.',
+          detailTitle: 'Don’t miss any update',
+          detail:
+            'Review recorded notices and filings so you stay informed about changes to your case file.',
+          items: {
+            new: 'New notices',
+            acts: 'Recorded filings',
+            dates: 'Important dates',
+          },
+        },
+      },
+    },
+    benefits: {
+      eyebrow: 'WHY ASISTNT?',
+      title: 'Court information',
+      titleHighlight: 'without the hassle.',
+      lead:
+        'Everything you need to stay informed about your case file, in one place.',
+      items: {
+        alwaysOn: {
+          title: 'Always available',
+          body: 'Check your case file information whenever you need it, without office hours.',
+          imageAlt: 'Person checking a phone at night',
+        },
+        immediate: {
+          title: 'Immediate information',
+          body: 'Get the available information for your case file directly from WhatsApp, without complicated processes.',
+          imageAlt: 'Quick inquiry from a smartphone',
+        },
+        reliable: {
+          title: 'Reliable information',
+          body: 'The information comes directly from official sources in the judicial system.',
+          imageAlt: 'Courthouse building with columns',
+        },
+      },
+      ctaTitle: 'Ready to check your case file?',
+      ctaLead: 'Start your inquiry quickly and easily.',
+      ctaButton: 'Check my case file',
+    },
+  },
 } as const

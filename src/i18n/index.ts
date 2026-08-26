@@ -49,6 +49,16 @@ export function syncDocumentLocale() {
     return
   }
 
+  if (path.startsWith('/demo')) {
+    applyPageMeta({
+      title: String(i18n.global.t('demo.meta.title')),
+      description: String(i18n.global.t('demo.meta.description')),
+      path: '/demo',
+      image: OG_IMAGE_URL,
+    })
+    return
+  }
+
   applyPageMeta({
     title: String(i18n.global.t('meta.title')),
     description: String(i18n.global.t('meta.description')),

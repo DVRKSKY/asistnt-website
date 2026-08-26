@@ -1,5 +1,5 @@
-@use './variables' as *;
-@use './mixins' as *;
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
 
 .chat-demo {
   min-height: 100vh;
@@ -150,8 +150,10 @@
   }
 
   &__arrow {
-    font-size: 1.2rem;
+    width: 18px;
+    height: 18px;
     opacity: 0.4;
+    flex-shrink: 0;
 
     transition:
       transform 0.25s ease,
