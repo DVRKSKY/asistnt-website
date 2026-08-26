@@ -3,6 +3,7 @@ import { syncDocumentLocale } from '../i18n'
 import { readHomeScrollY, readLightOn } from '../utils/sessionState'
 import HomeView from '../views/HomeView.vue'
 import TermsView from '../views/TermsView.vue'
+import DemoView from '../views/DemoView.vue'
 
 export const router = createRouter({
   history: createWebHistory(),
@@ -18,6 +19,12 @@ export const router = createRouter({
       name: 'terms',
       component: TermsView,
       meta: { page: 'terms' },
+    },
+    {
+      path: '/demo',
+      name: 'demo',
+      component: DemoView,
+      meta: { page: 'DemoView' },
     },
   ],
   scrollBehavior(to, from) {
