@@ -22,10 +22,13 @@ body,
 
 html {
   scroll-padding-top: 5.5rem;
+  overflow-x: hidden;
 }
 
 body {
   margin: 0;
+  max-width: 100%;
+  overflow-x: hidden;
   font-family: 'Outfit', 'Segoe UI', sans-serif;
   background: #050505;
   color: #f5f5f5;
