@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { setLocale, type AppLocale } from '../i18n'
 import SiteFooter from '../features/cta/SiteFooter.vue'
@@ -7,6 +7,8 @@ import Benefits from '../features/demo/Benefits.vue'
 import ChatDemo from '../features/demo/ChatDemo.vue'
 import Demohero from '../features/demo/Demohero.vue'
 import HowItWorks from '../features/demo/HowItWorks.vue'
+import ProductCard from '../features/demo/components/ProductCard.vue'
+import productImage from '../features/demo/assets/benefit-immediate.jpg'
 import '../features/demo/styles/index.scss'
 
 const { t, locale } = useI18n()
@@ -16,6 +18,15 @@ const switchLocale = (next: AppLocale) => {
   if (next === currentLocale.value) return
   setLocale(next)
 }
+
+const productPrice = ref(200)
+const productDiscount = ref(10)
+
+const handleBuy = (nextPrice: number) => {
+  productPrice.value = nextPrice
+  productDiscount.value = 0
+}
+
 </script>
 
 <template>
@@ -47,6 +58,14 @@ const switchLocale = (next: AppLocale) => {
     <HowItWorks />
     <ChatDemo />
     <Benefits />
+    <ProductCard
+      title="Lenovo Tab"
+      description="200px por 200px"
+      :price="productPrice"
+      :discount="productDiscount"
+      :image="productImage"
+      @buy="handleBuy"
+    />
     <SiteFooter />
   </main>
 </template>
